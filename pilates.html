@@ -23,14 +23,14 @@ h2{font-size:clamp(1.7rem,5vw,2.8rem);line-height:1.05;font-weight:800;font-stre
 .mola path{fill:none;stroke:var(--mola);stroke-width:5;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .grade{background:var(--branco);padding-block:3.5rem}
 .dias{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
-.dias button{font:700 1rem Archivo,system-ui,sans-serif;padding:.7rem 1.1rem;border-radius:99px;border:2px solid var(--mata);background:none;color:var(--mata);cursor:pointer}
+.dias button{min-height:44px;font:700 1rem Archivo,system-ui,sans-serif;padding:.7rem 1.1rem;border-radius:99px;border:2px solid var(--mata);background:none;color:var(--mata);cursor:pointer}
 .dias button[aria-pressed=true]{background:var(--mata);color:var(--sal)}
 .aulas{list-style:none;margin:0;padding:0}
 .aulas li{display:grid;grid-template-columns:5rem 1fr auto;gap:1rem;align-items:center;padding:1.1rem 0;border-top:2px solid var(--sal)}
 .aulas b{font-size:1.5rem;font-stretch:75%;font-weight:800;font-variant-numeric:tabular-nums}
 .aulas span{display:block;line-height:1.3}
 .aulas small{display:block;font-size:.9rem;opacity:.75}
-.aulas button{font:700 .95rem Archivo,system-ui,sans-serif;border:0;border-radius:99px;padding:.65rem 1rem;background:var(--ouro);color:var(--mata);cursor:pointer}
+.aulas button{min-height:44px;font:700 .95rem Archivo,system-ui,sans-serif;border:0;border-radius:99px;padding:.65rem 1rem;background:var(--ouro);color:var(--mata);cursor:pointer}
 .aulas button:disabled{background:var(--sal);cursor:default;opacity:.7}
 .planos{padding-block:3.5rem}
 .planos dl{margin:0;max-width:40rem}
@@ -47,8 +47,8 @@ dialog p{margin-top:0}.msg{background:var(--sal);padding:1rem;border-radius:.6re
 <header class="w"><span class="marca">Estúdio Prumo</span><a class="btn" href="#horarios">Ver horários</a></header>
 <main>
 <section class="w">
-<h1>Sua coluna agradece na terça.</h1>
-<p class="lead">Pilates no Butantã em turmas de até quatro pessoas. A primeira aula é para a gente conhecer o seu corpo.</p>
+<h1>Pilates em turmas de até quatro.</h1>
+<p class="lead">No Butantã, de segunda a sexta. A primeira aula é sem custo, para a gente conhecer o seu corpo.</p>
 <button class="btn" data-msg="Oi! Quero marcar uma aula experimental no Estúdio Prumo.">Marcar aula experimental</button>
 <svg class="mola" id="mola" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
 </section>

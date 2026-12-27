@@ -12,7 +12,7 @@
 body{margin:0;background:var(--branco);color:var(--marinho);font:400 1.0625rem/1.6 Instrument,system-ui,sans-serif}
 .w{width:min(100% - 2.5rem,68rem);margin-inline:auto}
 :focus-visible{outline:3px solid var(--coral);outline-offset:3px}
-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem;padding-block:1.25rem}
+.barra-topo{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem;padding-block:1.25rem}
 .marca{font-weight:700;font-size:1.3rem}
 .topo{background:var(--agua);padding-bottom:3.5rem}
 h1{font-size:clamp(2.4rem,7.5vw,4.6rem);line-height:1.02;letter-spacing:-.03em;margin:1.5rem 0 1rem;max-width:14ch;font-stretch:90%}
@@ -20,32 +20,36 @@ h2{font-size:clamp(1.6rem,4.5vw,2.5rem);line-height:1.1;letter-spacing:-.02em;ma
 .lead{max-width:38ch;font-size:1.2rem;margin:0 0 1.75rem}
 .btn{display:inline-block;border:0;cursor:pointer;background:var(--coral);color:var(--marinho);font:700 1.05rem Instrument,system-ui,sans-serif;padding:1rem 1.5rem;border-radius:.6rem;text-decoration:none}
 .btn:hover{filter:brightness(1.07)}
-.escolha{padding-block:3.5rem;display:grid;gap:2rem}
-.arco{position:relative;width:100%;max-width:25rem;aspect-ratio:1.05;margin-inline:auto}
-.arco button{position:absolute;width:31%;aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid var(--marinho);border-radius:45% 45% 38% 38%/52% 52% 34% 34%;background:var(--branco);color:var(--marinho);font:700 .9rem/1.15 Instrument,system-ui,sans-serif;cursor:pointer;padding:.3rem;transition:background .15s,transform .15s}
-.arco button[aria-pressed=true]{background:var(--marinho);color:var(--branco);transform:translate(-50%,-50%) scale(1.08)}
-.ficha h3{font-size:1.7rem;margin:0 0 .5rem}
-.ficha dl{margin:1rem 0 1.5rem}
-.ficha dt{font-weight:700}.ficha dd{margin:0 0 .75rem}
+.escolha{padding-block:3.5rem;max-width:44rem}
+details{border-bottom:2px solid var(--marinho)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:3.75rem;cursor:pointer;font-weight:700;font-size:1.25rem;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.8rem;font-weight:400}
+details[open] summary::after{content:"−"}
+details>div{padding-bottom:1.5rem}
+details p{margin:0 0 .75rem;max-width:52ch}
 .equipe{background:var(--marinho);color:var(--branco);padding-block:3.5rem}
 .equipe ol{padding-left:1.25rem;max-width:40rem}.equipe li{margin-bottom:.75rem}
 footer{padding-block:2.5rem;font-size:.95rem}footer a{color:var(--mar)}
 dialog{border:0;border-radius:.8rem;padding:1.5rem;width:min(26rem,calc(100% - 2rem));color:var(--marinho)}
 dialog::backdrop{background:rgba(14,42,71,.7)}
 dialog p{margin-top:0}.msg{background:var(--agua);padding:1rem;border-radius:.5rem}
-@media(min-width:52rem){.escolha{grid-template-columns:1fr 1fr;align-items:center;gap:4rem}}
-@media(prefers-reduced-motion:reduce){.arco button{transition:none}}
 </style>
 </head>
 <body>
-<div class="topo"><header class="w"><span class="marca">Clínica Marés</span><a class="btn" href="#cuidar">Marcar consulta</a></header>
+<header class="topo"><div class="w barra-topo"><span class="marca">Clínica Marés</span><a class="btn" href="#cuidar">Marcar consulta</a></div>
 <div class="w"><h1>Dentista que explica antes de fazer.</h1>
 <p class="lead">Consultório no Butantã. Você sabe o que vai acontecer e quanto tempo leva antes de sentar na cadeira.</p>
-<a class="btn" href="#cuidar">Escolher o atendimento</a></div></div>
+<a class="btn" href="#cuidar">Ver atendimentos</a></div></header>
 <main>
 <section class="w escolha" id="cuidar">
-<div><h2>O que você quer cuidar?</h2><p>Toque em um dente para ver como é o atendimento.</p><div class="arco" id="arco" role="group" aria-label="Atendimentos"></div></div>
-<div class="ficha" aria-live="polite"><h3 id="nome"></h3><p id="texto"></p><dl><dt>Tempo na cadeira</dt><dd id="tempo"></dd></dl><button class="btn" id="agendar">Agendar pelo WhatsApp</button></div>
+<h2>O que você quer cuidar?</h2>
+<p>Toque em um atendimento para ver como funciona.</p>
+<details name="atendimento" open><summary>Limpeza</summary><div><p>Remoção de placa e tártaro e orientação de escovação.</p><p><b>Tempo na cadeira:</b> cerca de 40 minutos</p><button class="btn" data-msg="Oi! Quero agendar: limpeza. Quais horários vocês têm?">Agendar pelo WhatsApp</button></div></details>
+<details name="atendimento"><summary>Clareamento</summary><div><p>Avaliação antes, porque nem todo dente pode ser clareado.</p><p><b>Tempo na cadeira:</b> avaliação de 30 minutos</p><button class="btn" data-msg="Oi! Quero agendar: clareamento. Quais horários vocês têm?">Agendar pelo WhatsApp</button></div></details>
+<details name="atendimento"><summary>Aparelho</summary><div><p>Conversa sobre os tipos de aparelho e o que cada um muda no dia a dia.</p><p><b>Tempo na cadeira:</b> avaliação de 45 minutos</p><button class="btn" data-msg="Oi! Quero agendar: aparelho. Quais horários vocês têm?">Agendar pelo WhatsApp</button></div></details>
+<details name="atendimento"><summary>Estou com dor</summary><div><p>Reservamos horários no dia para quem está com dor. Se houver inchaço no rosto ou febre, procure um pronto atendimento.</p><p><b>Tempo na cadeira:</b> depende do caso</p><button class="btn" data-msg="Oi! Quero agendar: atendimento de urgência. Quais horários vocês têm?">Agendar pelo WhatsApp</button></div></details>
+<details name="atendimento"><summary>Consulta para criança</summary><div><p>Visita tranquila para a criança conhecer o consultório.</p><p><b>Tempo na cadeira:</b> cerca de 30 minutos</p><button class="btn" data-msg="Oi! Quero agendar: primeira consulta infantil. Quais horários vocês têm?">Agendar pelo WhatsApp</button></div></details>
 </section>
 <section class="equipe"><div class="w"><h2>Na sua primeira visita</h2>
 <ol><li>A gente conversa sobre o que te trouxe e o seu histórico.</li><li>A dentista examina e mostra o que encontrou.</li><li>Você leva o plano por escrito, com os valores, e decide com calma.</li></ol></div></section>
@@ -54,16 +58,6 @@ dialog p{margin-top:0}.msg{background:var(--agua);padding:1rem;border-radius:.5r
 <p>Página de exemplo: a Clínica Marés não existe, e os textos e dados são inventados. Feita por <a href="index.html">Kayan Denizo</a>.</p></footer>
 <dialog id="d"><p><b>Exemplo funcionando.</b> Numa página de verdade, o WhatsApp abriria com esta mensagem:</p><p class="msg" id="m"></p><form method="dialog"><button class="btn">Entendi</button></form></dialog>
 <script>
-var S=[["Limpeza","Limpeza","Remoção de placa e tártaro e orientação de escovação.","cerca de 40 minutos",14,70],
-["Clarear","Clareamento","Avaliação antes, porque nem todo dente pode ser clareado.","avaliação de 30 minutos",18,32],
-["Aparelho","Aparelho","Conversa sobre os tipos de aparelho e o que cada um muda no dia a dia.","avaliação de 45 minutos",50,14],
-["Estou com dor","Atendimento de urgência","Reservamos horários no dia para quem está com dor. Se houver inchaço no rosto ou febre, procure um pronto atendimento.","depende do caso",82,32],
-["Criança","Primeira consulta infantil","Visita tranquila para a criança conhecer o consultório.","cerca de 30 minutos",86,70]];
-var arco=document.getElementById("arco"),atual;
-function ver(i){atual=S[i];[].forEach.call(arco.children,function(b,j){b.setAttribute("aria-pressed",i===j)});
-["nome","texto","tempo"].forEach(function(id,k){document.getElementById(id).textContent=atual[k+1]})}
-S.forEach(function(s,i){var b=document.createElement("button");b.textContent=s[0];b.style.left=s[4]+"%";b.style.top=s[5]+"%";b.onclick=function(){ver(i)};arco.appendChild(b)});
-document.getElementById("agendar").onclick=function(){document.getElementById("m").textContent="Oi! Quero agendar: "+atual[1].toLowerCase()+". Quais horários vocês têm?";document.getElementById("d").showModal()};
-ver(0);
+document.querySelectorAll("[data-msg]").forEach(function(b){b.onclick=function(){document.getElementById("m").textContent=b.dataset.msg;document.getElementById("d").showModal()}});
 </script>
 </body></html>
