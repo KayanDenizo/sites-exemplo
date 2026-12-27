@@ -15,8 +15,8 @@ button{font:inherit;cursor:pointer}
 h1,h2{margin:0;line-height:.9}
 .capa{min-height:min(92vh,52rem);background:var(--ameixa);color:var(--blush);display:flex;flex-direction:column;justify-content:space-between;padding:1.25rem;overflow:hidden}
 .topo{display:flex;justify-content:space-between;font-weight:800;font-stretch:140%}
-h1{font-weight:900;text-transform:uppercase;font-size:clamp(3.6rem,min(27vw,25vh),17rem);line-height:.85;color:var(--branco);padding-block:1.5rem}
-h1 span{display:block;white-space:nowrap;font-stretch:var(--w,92%);transition:font-stretch .12s linear,color .3s}
+h1{font-weight:900;text-transform:uppercase;font-size:clamp(3.6rem,min(25vw,25vh),17rem);line-height:.85;color:var(--branco);padding-block:1.5rem}
+h1 span{display:block;white-space:nowrap;font-stretch:var(--w,78%);transition:font-stretch .12s linear,color .3s}
 h1 span:nth-child(2){color:var(--laranja)}
 .sub{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:end;justify-content:space-between}
 .sub p{margin:0;max-width:30ch;font-size:1.2rem}
@@ -41,6 +41,7 @@ h2{font-size:clamp(2.6rem,9vw,6rem);font-weight:900;font-stretch:65%;text-transf
 .serv i::before{content:"+"}
 .serv:hover{background-size:100% 100%;color:var(--blush);padding-inline:1.25rem}
 .serv:hover i{transform:rotate(90deg)}
+.serv[aria-pressed=true]:hover i{transform:none}
 .serv[aria-pressed=true]{background-size:100% 100%;background-image:linear-gradient(var(--laranja),var(--laranja));color:var(--ameixa);padding-inline:1.25rem}
 .serv[aria-pressed=true] i{background:var(--ameixa);color:var(--blush)}
 .serv[aria-pressed=true] i::before{content:"✓"}
@@ -50,11 +51,13 @@ h2{font-size:clamp(2.6rem,9vw,6rem);font-weight:900;font-stretch:65%;text-transf
 .barra.on{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .total{margin:0;font-size:1.7rem;font-weight:900;font-stretch:70%;line-height:1;font-variant-numeric:tabular-nums}
 .total small{display:block;font-size:.85rem;font-weight:400;font-stretch:100%;margin-top:.2rem}
+.barra .btn:hover{background:var(--ameixa);color:var(--blush)}
 .barra .btn:disabled{opacity:.45;cursor:default;transform:none;background:var(--laranja)}
 dialog{border:0;border-radius:1.2rem;padding:1.6rem;width:min(26rem,calc(100% - 2rem));color:var(--ameixa)}
 dialog::backdrop{background:rgba(46,15,51,.75)}
 dialog p{margin-top:0}.msg{background:var(--blush);padding:1rem;border-radius:.6rem}
-@media(min-width:60rem){h1 span{font-stretch:var(--w,135%)}}
+@media(min-width:60rem){h1 span{font-stretch:var(--w,118%)}}
+@media(min-width:75rem){h1 span{font-stretch:var(--w,135%)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -85,7 +88,7 @@ var $=function(i){return document.getElementById(i)},reduz=matchMedia("(prefers-
 function abrir(t){$("m").textContent=t;$("d").showModal()}
 /* título: cada linha preenche a largura e estica onde o cursor está */
 var linhas=[].slice.call(document.querySelectorAll("h1 span"));
-if(!reduz){$("titulo").parentNode.addEventListener("pointermove",function(e){var f=e.clientX/innerWidth,base=innerWidth>=960?135:92;linhas.forEach(function(l,i){var r=l.getBoundingClientRect(),d=Math.abs(e.clientY-(r.top+r.height/2))/r.height;l.style.setProperty("--w",Math.round(base+Math.max(0,1-d/1.6)*(50+f*100-base))+"%")})});
+if(!reduz){$("titulo").parentNode.addEventListener("pointermove",function(e){var f=e.clientX/innerWidth,largo=innerWidth>=960,base=largo?(innerWidth>=1200?135:118):78;linhas.forEach(function(l,i){var r=l.getBoundingClientRect(),d=Math.abs(e.clientY-(r.top+r.height/2))/r.height;l.style.setProperty("--w",Math.round(base+Math.max(0,1-d/1.6)*((largo?55+f*(base-50):68+f*16)-base))+"%")})});
 $("titulo").parentNode.addEventListener("pointerleave",function(){linhas.forEach(function(l){l.style.removeProperty("--w")})})}
 var C=[["Preto azulado","#10131F","#fff","Brilho frio. Retoque de raiz a cada 6 semanas, em média."],["Castanho café","#3B2016","#fff","A mais fácil de manter no dia a dia."],["Ruivo cobre","#A8431C","#fff","Desbota mais rápido: pede tonalizante entre um retoque e outro."],["Vermelho cereja","#7A1030","#fff","Cor marcante. Lavar com água fria ajuda a durar."],["Mel","#B9812F","#1b0d00","Pode exigir clarear antes, o que se avalia no salão."],["Loiro pérola","#E8D9B8","#2E0F33","Precisa de teste de mecha e hidratação em dia."]];
 var cart=$("cartela"),cor=null;
