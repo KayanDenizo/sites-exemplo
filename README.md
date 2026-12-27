@@ -4,6 +4,8 @@ Páginas de uma tela, pensadas primeiro para o celular. Os negócios são fictí
 
 Ver funcionando: https://kayandenizo.github.io/sites-exemplo/
 
+In English: https://kayandenizo.github.io/sites-exemplo/en.html
+
 | Exemplo | O que a página faz |
 | --- | --- |
 | [Pilates](https://kayandenizo.github.io/sites-exemplo/pilates.html) | Mola que a pessoa puxa (física em canvas), grade da semana com filtro e plano calculado |
