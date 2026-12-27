@@ -16,11 +16,14 @@ body{margin:0;background:var(--sal);color:var(--mata);font:400 1.0625rem/1.55 Ar
 .hero :focus-visible{outline-color:var(--ouro)}
 h1,h2,h3{margin:0}
 h1{font-size:clamp(3rem,9vw,7.5rem);line-height:.92;font-weight:850;font-stretch:112%;letter-spacing:-.03em;max-width:11ch}
-h2{font-size:clamp(2rem,5vw,3.4rem);line-height:1;font-weight:800;font-stretch:118%;letter-spacing:-.015em}
+h2{text-wrap:balance;font-size:clamp(2rem,5vw,3.4rem);line-height:1;font-weight:800;font-stretch:118%;letter-spacing:-.015em}
 .btn{display:inline-block;border:0;cursor:pointer;background:var(--ouro);color:var(--mata);font:800 1.05rem/1 Archivo,system-ui,sans-serif;padding:1.1rem 1.6rem;border-radius:99px;text-decoration:none;transition:transform .2s,background .2s}
-.btn:hover{background:var(--branco);transform:translateY(-3px)}
+.btn:hover{background:#FFC65C;transform:translateY(-3px);box-shadow:0 12px 22px -10px rgba(0,0,0,.55)}
+.btn:active{transform:none;box-shadow:none}
 .hero{background:var(--mata);color:var(--sal);padding-bottom:3rem;overflow:hidden}
-header{display:flex;justify-content:space-between;align-items:center;padding-block:1.25rem;gap:1rem;flex-wrap:wrap}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:1.25rem;gap:1rem}
+header a{white-space:nowrap}
+@media(max-width:23rem){header .marca{font-size:1.05rem;white-space:nowrap}}
 .marca{font-weight:800;font-stretch:125%;font-size:1.25rem}
 header a{color:var(--sal);text-underline-offset:.3em;display:inline-flex;min-height:44px;align-items:center}
 header a:hover{color:var(--ouro)}
@@ -43,7 +46,7 @@ header a:hover{color:var(--ouro)}
 .dia{scroll-snap-align:start;display:flex;flex-direction:column;gap:.75rem}
 .dia h3{font-size:1.15rem;font-weight:800;font-stretch:120%;padding-bottom:.5rem;border-bottom:4px solid var(--mata)}
 .dia.hoje h3{border-color:var(--mola)}
-.aula{display:block;width:100%;text-align:left;font:inherit;color:var(--mata);background:var(--branco);border:2px solid transparent;border-radius:1.1rem;padding:1rem;cursor:pointer;min-height:9.5rem;transition:transform .2s cubic-bezier(.3,1.6,.5,1),background .2s,opacity .25s,box-shadow .2s}
+.aula{display:block;width:100%;text-align:left;font:inherit;color:var(--mata);background:var(--branco);border:2px solid #C9DBD6;border-radius:1.1rem;padding:1rem;cursor:pointer;min-height:9.5rem;transition:transform .2s cubic-bezier(.3,1.6,.5,1),background .2s,opacity .25s,box-shadow .2s}
 .aula b{display:block;font-size:2.2rem;line-height:1;font-weight:850;font-stretch:68%;font-variant-numeric:tabular-nums}
 .aula span{display:block;line-height:1.25;margin:.4rem 0 .8rem;min-height:2.5em}
 .aula i{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;border:2px solid var(--mata);margin-right:.25rem}
@@ -51,7 +54,7 @@ header a:hover{color:var(--ouro)}
 .aula small{display:block;font-size:.9rem;margin-top:.35rem}
 .aula:not(:disabled):hover{background:var(--ouro);transform:translateY(-6px) rotate(-1deg);box-shadow:0 18px 24px -16px rgba(16,53,47,.55)}
 .aula:disabled{cursor:default;background:repeating-linear-gradient(-45deg,#dbe6e3 0 8px,#e9f0ee 8px 16px)}
-.aula.apagada{opacity:.22}
+.aula.apagada{opacity:.4}
 .planos{background:var(--ouro);padding-block:4.5rem}
 .vezes{display:flex;gap:.5rem;margin:1.5rem 0;flex-wrap:wrap}
 .vezes button{min-height:52px;padding:0 1.4rem;border-radius:99px;border:3px solid var(--mata);background:none;color:var(--mata);font:800 1.05rem Archivo,system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s,transform .2s}
@@ -61,20 +64,24 @@ header a:hover{color:var(--ouro)}
 .valor small{font-size:1.4rem;font-stretch:100%;font-weight:700;margin-left:.6rem;letter-spacing:0}
 #poraula{font-size:1.15rem;margin:1rem 0 2rem}
 .planos .btn{background:var(--mata);color:var(--sal)}
-.planos .btn:hover{background:var(--branco);color:var(--mata)}
+.planos .btn:hover{background:#1D5A4D;color:#fff}
 footer{background:var(--mata);color:var(--sal);padding-block:2.5rem;font-size:.95rem}
 footer a{color:var(--ouro)}
 dialog{border:0;border-radius:1.25rem;padding:1.5rem;width:min(26rem,calc(100% - 2rem));color:var(--mata)}
 dialog::backdrop{background:rgba(16,53,47,.75)}
-dialog p{margin-top:0}.msg{background:var(--sal);padding:1rem;border-radius:.6rem}
+dialog:focus{outline:none}
+dialog h2{font-size:1.5rem;letter-spacing:0}
+dialog p{margin-top:.75rem}
+dialog .btn{width:100%}.msg{background:var(--sal);padding:1rem 1.1rem;border-radius:1rem 1rem .25rem 1rem}
 dialog .btn{background:var(--mata);color:var(--sal)}
+dialog .btn:hover{background:#1D5A4D;color:#fff}
 @media(min-width:60rem){.abre{grid-template-columns:1.5fr 1fr}.semana{grid-auto-flow:row;grid-template-columns:repeat(5,1fr);grid-auto-columns:auto;overflow:visible}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="hero">
-<header class="w"><span class="marca">Estúdio Prumo</span><a href="#horarios">Ver horários da semana</a></header>
+<header class="w"><span class="marca">Estúdio Prumo</span><a href="#horarios">Ver horários</a></header>
 <section aria-label="Apresentação">
 <div class="w abre">
 <h1>Pilates em turmas de até quatro.</h1>
@@ -115,11 +122,12 @@ dialog .btn{background:var(--mata);color:var(--sal)}
 </main>
 <footer><div class="w"><p>Rua do Exemplo, 200, Butantã. Segunda a sexta, das 7h às 20h.</p>
 <p>Página de exemplo: o Estúdio Prumo não existe, e os nomes, preços e horários são inventados. Feita por <a href="index.html">Kayan Denizo</a>.</p></div></footer>
-<dialog id="d"><p><b>Exemplo funcionando.</b> Numa página de verdade, o WhatsApp abriria com esta mensagem:</p><p class="msg" id="m"></p><form method="dialog"><button class="btn">Entendi</button></form></dialog>
+<dialog id="d" autofocus aria-labelledby="d-t"><h2 id="d-t">Exemplo funcionando</h2><p>Numa página de verdade, o WhatsApp abriria com esta mensagem:</p><p class="msg" id="m"></p><form method="dialog"><button class="btn">Entendi</button></form></dialog>
 <script>
 var $=function(s){return document.querySelector(s)},todos=function(s){return [].slice.call(document.querySelectorAll(s))};
 var calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function abrir(t){$("#m").textContent=t;$("#d").showModal()}
+$("#d").addEventListener("click",function(e){var r=this.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)this.close()});
 $("[data-msg]").onclick=function(){abrir(this.dataset.msg)};
 
 /* ---------- a mola: física simples de mola amortecida ---------- */

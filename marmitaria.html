@@ -42,7 +42,7 @@ h1{font:400 clamp(2.6rem,11vw,5.6rem)/.98 var(--slab);margin:0;letter-spacing:-.
 .lead{font-size:1.1875rem;max-width:30ch;margin:1.25rem 0 1.75rem}
 .botoes{display:flex;flex-wrap:wrap;gap:.9rem 1.5rem;align-items:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.5rem;padding:.75rem 1.6rem;background:var(--pimenta);color:#fff;border:0;border-radius:.4rem;font:700 1.125rem/1 var(--mono);text-decoration:none;cursor:pointer;box-shadow:0 5px 0 var(--tinta);transition:transform .12s,box-shadow .12s}
-.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--tinta)}
+.btn:hover{background:#A31F16;transform:translateY(2px);box-shadow:0 3px 0 var(--tinta)}
 .btn:active{transform:translateY(5px);box-shadow:0 0 0 var(--tinta)}
 .link{font-weight:700;display:inline-flex;align-items:center;min-height:44px}
 
@@ -97,13 +97,17 @@ h1{font:400 clamp(2.6rem,11vw,5.6rem)/.98 var(--slab);margin:0;letter-spacing:-.
 .rodape p{margin:.15rem 0}
 
 /* aviso de exemplo */
+dialog:focus{outline:none}
 dialog{border:0;border-radius:.5rem;padding:1.5rem;max-width:min(26rem,calc(100% - 2rem));background:var(--papel);color:var(--tinta);box-shadow:6px 8px 0 var(--sombra)}
 dialog::backdrop{background:rgba(42,26,16,.6)}
 dialog h2{font:400 1.5rem/1.1 var(--slab);margin:0 0 .75rem}
-dialog textarea{width:100%;min-height:7rem;font:400 .9375rem/1.4 var(--mono);padding:.7rem;border:2px solid var(--tinta);border-radius:.3rem;background:#fff;color:var(--tinta);resize:none}
-dialog .btn{margin-top:1rem;min-height:3rem;font-size:1rem}
+dialog textarea{width:100%;min-height:7rem;font:400 1rem/1.4 var(--mono);padding:.7rem;border:2px solid var(--tinta);border-radius:.3rem;background:#fff;color:var(--tinta);resize:none}
+dialog .btn{margin-top:1rem;min-height:3rem;font-size:1rem;width:100%}
+.link:hover{text-decoration-thickness:4px;color:#8E140C}
 
 @media (min-width:56rem){
+  .semana{display:grid;grid-template-columns:.75fr 1.25fr;grid-template-rows:auto 1fr;column-gap:4rem}
+  .semana h2{grid-area:1/1}.semana .dica{grid-area:2/1;margin-top:-.75rem;max-width:22ch}.semana .dias{grid-area:1/2/3/3;max-width:none}
   .hero{grid-template-columns:1.15fr .85fr;align-items:center;gap:4rem;padding-block:2rem 5rem}
   .cols{grid-template-columns:repeat(3,1fr);gap:2.5rem}
   .ticket{justify-self:end}
@@ -193,7 +197,7 @@ dialog .btn{margin-top:1rem;min-height:3rem;font-size:1rem}
   </footer>
 </div>
 
-<dialog id="aviso" aria-labelledby="aviso-t">
+<dialog id="aviso" autofocus aria-labelledby="aviso-t">
   <h2 id="aviso-t">Exemplo funcionando</h2>
   <p>Numa página de verdade, este botão abre o WhatsApp do negócio já com esta mensagem pronta:</p>
   <textarea id="msg" readonly aria-label="Mensagem pronta"></textarea>
@@ -283,6 +287,7 @@ dialog .btn{margin-top:1rem;min-height:3rem;font-size:1rem}
     }
   }
   document.getElementById("pedir").addEventListener("click",pedir);
+  document.getElementById("aviso").addEventListener("click",function(e){var r=this.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)this.close()});
 
   document.querySelector(".ticket").addEventListener("click",function(e){
     var b=e.target.closest("button[data-d]"); if(!b) return;

@@ -20,7 +20,7 @@ header{background:var(--agua);position:relative;padding-bottom:11rem;overflow:hi
 .marca{font-weight:700;font-size:1.3rem}
 .topo a{color:var(--marinho);text-decoration:none;font-weight:700;min-height:44px;display:inline-flex;align-items:center;border-bottom:3px solid transparent;transition:border-color .2s}
 .topo a:hover{border-color:var(--coral)}
-h1{font-size:clamp(2.6rem,7vw,5.2rem);font-stretch:85%;text-align:center;max-width:15ch;margin:2.5rem auto 1rem}
+h1{text-wrap:balance;font-size:clamp(2.6rem,7vw,5.2rem);font-stretch:85%;text-align:center;max-width:15ch;margin:2.5rem auto 1rem}
 header p.lead{text-align:center;max-width:44ch;margin:0 auto;font-size:1.2rem}
 .mare{position:absolute;bottom:-1px;left:0;width:200%;height:7rem;animation:mare 14s linear infinite}
 .mare.tras{bottom:1.4rem;opacity:.5;animation-duration:22s;animation-direction:reverse}
@@ -39,7 +39,8 @@ header p.lead{text-align:center;max-width:44ch;margin:0 auto;font-size:1.2rem}
 .voltar{background:none;border:0;color:var(--mar);font-weight:700;text-decoration:underline;min-height:44px;padding:0;margin-top:1rem}
 .resumo{background:var(--fundo);border-radius:.9rem;padding:1rem 1.2rem;margin:0 0 1rem}
 .btn{display:inline-block;border:0;background:var(--coral);color:var(--marinho);font-weight:700;padding:1rem 1.5rem;border-radius:.7rem;text-decoration:none;transition:transform .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-3px);box-shadow:0 14px 28px -12px rgba(255,107,87,.9)}
+.btn:active{transform:none}
+.btn:hover{background:#FF8474;transform:translateY(-3px);box-shadow:0 14px 28px -12px rgba(255,107,87,.9)}
 .trat{padding-block:5rem;display:grid;gap:2rem}
 .trat h2,.visita h2{font-size:clamp(2rem,5vw,3.2rem)}
 details{border-bottom:2px solid var(--marinho)}
@@ -60,7 +61,14 @@ details div{padding-bottom:1.25rem}
 footer{padding-block:2.5rem;font-size:.95rem}footer a{color:var(--mar)}
 dialog{border:0;border-radius:1rem;padding:1.6rem;width:min(26rem,calc(100% - 2rem));color:var(--marinho)}
 dialog::backdrop{background:rgba(14,42,71,.7)}
-dialog p{margin-top:0}.msg{background:var(--agua);padding:1rem;border-radius:.6rem}
+dialog:focus{outline:none}
+dialog h2{font-size:1.5rem;letter-spacing:0}
+dialog p{margin-top:.75rem}
+dialog .btn{width:100%}.msg{background:var(--agua);padding:1rem 1.1rem;border-radius:1rem 1rem .25rem 1rem}
+.escolhas{display:flex;flex-wrap:wrap;gap:.5rem;margin:-.25rem 0 1rem;padding:0;list-style:none}
+.escolhas button{min-height:44px;padding:0 1rem;border-radius:99px;border:0;background:var(--marinho);color:#fff;font-weight:700;transition:background .2s}
+.escolhas button::after{content:"  ✕";white-space:pre;color:var(--agua)}
+.escolhas button:hover{background:var(--mar)}
 @media(min-width:52rem){.agendar{padding:2.25rem;margin-inline:auto}.trat{grid-template-columns:1fr 1.4fr;gap:5rem}.trat>div:first-child{position:sticky;top:2rem;align-self:start}.linha{grid-template-columns:repeat(3,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mare{animation:none}*{transition:none!important}}
 </style>
@@ -89,19 +97,21 @@ dialog p{margin-top:0}.msg{background:var(--agua);padding:1rem;border-radius:.6r
 </main>
 <footer class="w"><p>Rua do Exemplo, 300, Butantã. Segunda a sexta, das 9h às 18h.<br>Responsável técnica: Dra. Nome Exemplo, CRO-SP 00000.</p>
 <p>Página de exemplo: a Clínica Marés não existe, e os textos e dados são inventados. Feita por <a href="index.html">Kayan Denizo</a>.</p></footer>
-<dialog id="d"><p><b>Exemplo funcionando.</b> Numa página de verdade, o WhatsApp abriria com esta mensagem:</p><p class="msg" id="m"></p><form method="dialog"><button class="btn">Entendi</button></form></dialog>
+<dialog id="d" autofocus aria-labelledby="d-t"><h2 id="d-t">Exemplo funcionando</h2><p>Numa página de verdade, o WhatsApp abriria com esta mensagem:</p><p class="msg" id="m"></p><form method="dialog"><button class="btn">Entendi</button></form></dialog>
 <script>
 (function(){
+document.getElementById("d").addEventListener("click",function(e){var r=this.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)this.close()});
 var P=[["O que você precisa?",["Limpeza","Clareamento","Aparelho","Estou com dor","Consulta infantil"]],["Qual dia fica melhor?",["Segunda","Terça","Quarta","Quinta","Sexta","O primeiro que tiver"]],["Em que período?",["Manhã","Tarde"]]];
 var r=[],$=function(i){return document.getElementById(i)},q=$("pergunta"),c=$("corpo"),bar=document.querySelectorAll(".passos i");
 function mensagem(){return "Oi! Quero agendar: "+r[0].toLowerCase()+". Prefiro "+(r[1]==="O primeiro que tiver"?"o primeiro dia disponível":r[1].toLowerCase())+", no período da "+r[2].toLowerCase()+"."}
 function tela(foco){
   var n=r.length;c.textContent="";bar.forEach(function(i,j){i.classList.toggle("feito",j<n)});
+  if(n&&n<3){var ul=document.createElement("ul");ul.className="escolhas";r.forEach(function(x,j){var li=document.createElement("li"),k=document.createElement("button");k.type="button";k.textContent=x;k.setAttribute("aria-label","Trocar "+x);k.onclick=function(){r.length=j;tela(true)};li.appendChild(k);ul.appendChild(li)});c.appendChild(ul)}
   if(n<3){q.textContent=P[n][0];var g=document.createElement("div");g.className="opcoes";
     P[n][1].forEach(function(o){var b=document.createElement("button");b.className="op";b.textContent=o;b.onclick=function(){r.push(o);tela(true)};g.appendChild(b)});c.appendChild(g);
   }else{q.textContent="Pronto, é só enviar";var p=document.createElement("p");p.className="resumo";p.textContent=mensagem();c.appendChild(p);
     var e=document.createElement("button");e.className="btn";e.textContent="Enviar pelo WhatsApp";e.onclick=function(){$("m").textContent=mensagem();$("d").showModal()};c.appendChild(e);}
-  if(n){var v=document.createElement("button");v.className="voltar";v.textContent="Voltar um passo";v.onclick=function(){r.pop();tela(true)};c.appendChild(document.createElement("br"));c.appendChild(v)}
+  if(n===3){var v=document.createElement("button");v.className="voltar";v.textContent="Voltar um passo";v.onclick=function(){r.pop();tela(true)};c.appendChild(document.createElement("br"));c.appendChild(v)}
   if(foco)q.focus({preventScroll:true});
 }
 tela(false);

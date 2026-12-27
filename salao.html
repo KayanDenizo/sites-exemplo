@@ -21,10 +21,13 @@ h1 span:nth-child(2){color:var(--laranja)}
 .sub{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:end;justify-content:space-between}
 .sub p{margin:0;max-width:30ch;font-size:1.2rem}
 .btn{display:inline-block;border:0;background:var(--laranja);color:var(--ameixa);font-weight:800;padding:1.05rem 1.5rem;border-radius:99px;text-decoration:none;transition:transform .2s,background .2s}
-.btn:hover{background:var(--branco);transform:scale(1.05)}
+.btn:hover{background:#FF9440;transform:translateY(-3px);box-shadow:0 12px 22px -10px rgba(46,15,51,.55)}
+.btn:active{transform:none;box-shadow:none}
+dialog .btn{background:var(--ameixa);color:var(--blush)}
+dialog .btn:hover{background:#5A2163;color:#fff}
 .sec{padding:4.5rem 1.25rem;max-width:74rem;margin:auto}
 h2{font-size:clamp(2.6rem,9vw,6rem);font-weight:900;font-stretch:65%;text-transform:uppercase}
-.cartela{display:flex;height:22rem;margin-top:2rem;border-radius:1.5rem;overflow:hidden}
+.cartela{display:flex;height:22rem;margin-top:2rem;border-radius:1.5rem;overflow:hidden;box-shadow:0 0 0 3px var(--ameixa)}
 .cor{flex:1;border:0;background:var(--c);color:var(--t,#fff);position:relative;min-width:2.75rem;transition:flex .4s cubic-bezier(.2,.8,.2,1);padding:0}
 .cor span{position:absolute;left:50%;bottom:1rem;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);font-weight:800;font-stretch:90%;white-space:nowrap}
 .cor:hover,.cor[aria-pressed=true]{flex:4}
@@ -38,7 +41,7 @@ h2{font-size:clamp(2.6rem,9vw,6rem);font-weight:900;font-stretch:65%;text-transf
 .serv b small{display:block;font-size:.95rem;font-weight:400;font-stretch:100%;text-transform:none;margin-top:.35rem;line-height:1.3}
 .serv em{font-style:normal;font-weight:800;font-size:1.3rem;font-stretch:70%;white-space:nowrap}
 .serv i{width:3rem;height:3rem;border-radius:50%;border:3px solid currentColor;display:grid;place-items:center;font-style:normal;font-size:1.6rem;line-height:1;transition:transform .3s,background .3s}
-.serv i::before{content:"+"}
+.serv i::before{content:"+";font:700 1.9rem/1 system-ui,sans-serif}
 .serv:hover{background-size:100% 100%;color:var(--blush);padding-inline:1.25rem}
 .serv:hover i{transform:rotate(90deg)}
 .serv[aria-pressed=true]:hover i{transform:none}
@@ -51,11 +54,15 @@ h2{font-size:clamp(2.6rem,9vw,6rem);font-weight:900;font-stretch:65%;text-transf
 .barra.on{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .total{margin:0;font-size:1.7rem;font-weight:900;font-stretch:70%;line-height:1;font-variant-numeric:tabular-nums}
 .total small{display:block;font-size:.85rem;font-weight:400;font-stretch:100%;margin-top:.2rem}
+.barra .btn{white-space:nowrap;padding:.95rem 1.25rem}
 .barra .btn:hover{background:var(--ameixa);color:var(--blush)}
 .barra .btn:disabled{opacity:.45;cursor:default;transform:none;background:var(--laranja)}
 dialog{border:0;border-radius:1.2rem;padding:1.6rem;width:min(26rem,calc(100% - 2rem));color:var(--ameixa)}
 dialog::backdrop{background:rgba(46,15,51,.75)}
-dialog p{margin-top:0}.msg{background:var(--blush);padding:1rem;border-radius:.6rem}
+dialog:focus{outline:none}
+dialog h2{font-size:1.5rem;letter-spacing:0}
+dialog p{margin-top:.75rem}
+dialog .btn{width:100%}.msg{background:var(--blush);padding:1rem 1.1rem;border-radius:1rem 1rem .25rem 1rem}
 @media(min-width:60rem){h1 span{font-stretch:var(--w,118%)}}
 @media(min-width:75rem){h1 span{font-stretch:var(--w,135%)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -81,11 +88,13 @@ dialog p{margin-top:0}.msg{background:var(--blush);padding:1rem;border-radius:.6
 <footer class="info"><div><p>Rua do Exemplo, 400. Terça a sábado, das 9h às 19h.<br>Cabelos longos ou com muito volume podem ter acréscimo, avisado antes de começar.</p>
 <p>Página de exemplo: o Salão Alecrim não existe, e os serviços e preços são inventados. Feita por <a href="index.html">Kayan Denizo</a>.</p></div></footer>
 <div class="barra"><p class="total" aria-live="polite"><span id="val">R$ 0</span><small id="dur">Escolha um serviço</small></p><button class="btn" id="enviar" disabled>Pedir horário</button></div>
-<dialog id="d"><p><b>Exemplo funcionando.</b> Numa página de verdade, o WhatsApp abriria com esta mensagem:</p><p class="msg" id="m"></p><form method="dialog"><button class="btn">Entendi</button></form></dialog>
+<dialog id="d" autofocus aria-labelledby="d-t"><h2 id="d-t">Exemplo funcionando</h2><p>Numa página de verdade, o WhatsApp abriria com esta mensagem:</p><p class="msg" id="m"></p><form method="dialog"><button class="btn">Entendi</button></form></dialog>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},reduz=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function abrir(t){$("m").textContent=t;$("d").showModal()}
+$("d").addEventListener("click",function(e){var r=this.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)this.close()});
+
 /* título: cada linha preenche a largura e estica onde o cursor está */
 var linhas=[].slice.call(document.querySelectorAll("h1 span"));
 if(!reduz){$("titulo").parentNode.addEventListener("pointermove",function(e){var f=e.clientX/innerWidth,largo=innerWidth>=960,base=largo?(innerWidth>=1200?135:118):78;linhas.forEach(function(l,i){var r=l.getBoundingClientRect(),d=Math.abs(e.clientY-(r.top+r.height/2))/r.height;l.style.setProperty("--w",Math.round(base+Math.max(0,1-d/1.6)*((largo?55+f*(base-50):68+f*16)-base))+"%")})});
@@ -93,11 +102,11 @@ $("titulo").parentNode.addEventListener("pointerleave",function(){linhas.forEach
 var C=[["Preto azulado","#10131F","#fff","Brilho frio. Retoque de raiz a cada 6 semanas, em média."],["Castanho café","#3B2016","#fff","A mais fácil de manter no dia a dia."],["Ruivo cobre","#A8431C","#fff","Desbota mais rápido: pede tonalizante entre um retoque e outro."],["Vermelho cereja","#7A1030","#fff","Cor marcante. Lavar com água fria ajuda a durar."],["Mel","#B9812F","#1b0d00","Pode exigir clarear antes, o que se avalia no salão."],["Loiro pérola","#E8D9B8","#2E0F33","Precisa de teste de mecha e hidratação em dia."]];
 var cart=$("cartela"),cor=null;
 C.forEach(function(c){var b=document.createElement("button");b.className="cor";b.style.setProperty("--c",c[1]);b.style.setProperty("--t",c[2]);b.innerHTML="<span>"+c[0]+"</span>";b.setAttribute("aria-pressed","false");
-  b.onclick=function(){cor=c;[].forEach.call(cart.children,function(o){o.setAttribute("aria-pressed",o===b)});$("sobre").textContent=c[0]+": "+c[3];$("quero").hidden=false};cart.appendChild(b)});
+  b.onclick=function(){cor=c;[].forEach.call(cart.children,function(o){o.setAttribute("aria-pressed",o===b)});$("sobre").textContent=c[0]+". "+c[3];$("quero").hidden=false};cart.appendChild(b)});
 $("quero").onclick=function(){abrir("Oi! Gostei da cor "+cor[0].toLowerCase()+". Posso marcar uma avaliação?")};
 var S=[["Corte","com lavagem",80,45],["Escova","modelada",60,40],["Hidratação","para recuperar o brilho",90,30],["Coloração","raiz ou tom sobre tom",160,90],["Manicure","esmaltação comum",40,40],["Sobrancelha","design com pinça",45,20]];
 var marcados=[];
-function tempo(m){var h=Math.floor(m/60),r=m%60;return (h?h+"h":"")+(r?(h?" e ":"")+r+" min":"")}
+function tempo(m){var h=Math.floor(m/60),r=m%60;return h?h+"h"+(r?(r<10?"0":"")+r:""):r+" min"}
 function soma(k){return marcados.reduce(function(a,i){return a+S[i][k]},0)}
 S.forEach(function(s,i){var li=document.createElement("li"),b=document.createElement("button");b.className="serv";b.setAttribute("aria-pressed","false");
   b.innerHTML="<b>"+s[0]+"<small>"+s[1]+", "+s[3]+" min</small></b><em>R$ "+s[2]+"</em><i aria-hidden='true'></i>";
