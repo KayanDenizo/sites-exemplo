@@ -47,7 +47,7 @@ h1{font:400 clamp(2.6rem,11vw,5.6rem)/.98 var(--slab);margin:0;letter-spacing:-.
 .link{font-weight:700;display:inline-flex;align-items:center;min-height:44px}
 
 /* comanda */
-.ticket{--v:10px;position:relative;background:var(--papel);padding:1.6rem 1.4rem 1.8rem;max-width:25rem;justify-self:center;width:100%;transform:rotate(-1.4deg);filter:drop-shadow(5px 6px 0 var(--sombra));margin-bottom:var(--v);animation:imprime .9s cubic-bezier(.2,.8,.2,1) both}
+.ticket{--v:10px;position:relative;background:var(--papel);padding:1.6rem 1.4rem 1.8rem;max-width:28rem;justify-self:center;width:100%;transform:rotate(-1.4deg);filter:drop-shadow(5px 6px 0 var(--sombra));margin-bottom:var(--v);animation:imprime .9s cubic-bezier(.2,.8,.2,1) both}
 .ticket::after{content:"";position:absolute;left:0;right:0;top:100%;height:var(--v);background:conic-gradient(from -45deg at 50% 0,var(--papel) 25%,transparent 0) 0 0/calc(var(--v)*2) 100%}
 @keyframes imprime{from{transform:translateY(-1.2rem) rotate(-1.4deg);clip-path:inset(0 0 100% 0)}to{transform:rotate(-1.4deg);clip-path:inset(0 0 -20px 0)}}
 .t-casa{margin:0;text-align:center;font-weight:700;border-bottom:2px dashed var(--tinta);padding-bottom:.9rem}
@@ -56,10 +56,18 @@ h1{font:400 clamp(2.6rem,11vw,5.6rem)/.98 var(--slab);margin:0;letter-spacing:-.
 .prato{font:400 1.7rem/1.1 var(--slab);margin:0 0 .3rem;text-align:center}
 .prato-desc{text-align:center;margin:0 0 1.1rem;font-size:.9375rem}
 .itens{list-style:none;margin:0;padding:0}
-.itens li{display:flex;align-items:baseline;gap:.4rem;padding-block:.15rem}
-.itens li::before{content:"";order:1;flex:1;border-bottom:2px dotted var(--tinta);transform:translateY(-.25em);opacity:.55}
+.qt{order:3;display:inline-flex;align-items:center;gap:.15rem;margin-left:.3rem}
+.qt button{width:44px;height:44px;border-radius:50%;border:2px solid var(--tinta);background:transparent;color:var(--tinta);font:700 1.3rem/1 var(--mono);cursor:pointer;transition:background .15s,color .15s,transform .15s}
+.qt button:hover{background:var(--tinta);color:var(--papel);transform:scale(1.1)}
+.qt output{min-width:1.4rem;text-align:center;font-weight:700}
+.total{display:flex;justify-content:space-between;margin:1rem 0 0;padding-top:.8rem;border-top:3px double var(--tinta);font-size:1.3rem;font-weight:700}
+.itens li{display:flex;align-items:center;gap:.4rem;padding-block:.15rem}
+.itens li::before{content:"";order:1;min-width:.5rem;flex:1;border-bottom:2px dotted var(--tinta);transform:translateY(-.25em);opacity:.55}
 .itens li span:first-child{order:0}
-.itens li span:last-child{order:2;font-weight:700;font-variant-numeric:tabular-nums}
+.itens li span:nth-child(2){order:2;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.itens li span:first-child{white-space:nowrap}
+.itens li .qt{order:3}
+@media (max-width:30rem){.itens li{display:grid;grid-template-columns:1fr auto;column-gap:.5rem;row-gap:0;padding-block:.35rem}.itens li::before{display:none}.itens li span:first-child{grid-area:1/1}.itens li span:nth-child(2){grid-area:2/1}.itens li .qt{grid-area:1/2/3/3}}
 .itens.extras{font-size:.9375rem;margin-top:.9rem;padding-top:.9rem;border-top:2px dashed var(--tinta)}
 .nota{margin:1rem 0 0;font-size:.875rem;text-align:center}
 .t-fim{margin:1.1rem 0 0;text-align:center;font-weight:700}
@@ -69,7 +77,12 @@ h1{font:400 clamp(2.6rem,11vw,5.6rem)/.98 var(--slab);margin:0;letter-spacing:-.
 .semana{padding-block:3.5rem}
 .faixa h2,.info h2{font:400 clamp(1.8rem,6vw,2.6rem)/1.05 var(--slab);margin:0 0 1.5rem}
 .dias{margin:0;padding:0;list-style:none;display:grid;gap:.1rem;max-width:44rem}
-.dias li{display:grid;grid-template-columns:7.2rem 1fr;gap:1rem;padding:.7rem .75rem;border-bottom:1px solid rgba(255,253,244,.22)}
+.dias li{border-bottom:1px solid rgba(255,253,244,.22)}
+.dias li>*{display:grid;grid-template-columns:7.2rem 1fr;gap:1rem;width:100%;min-height:44px;align-items:center;padding:.7rem .75rem;text-align:left;font:inherit;color:inherit;background:none;border:0;border-radius:.3rem}
+.dias button{cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.dias button:hover{background:var(--papel);color:var(--tinta);transform:translateX(.9rem) rotate(-.6deg)}
+.dias button[aria-pressed=true]{background:var(--pimenta);color:#fff}
+.dica{margin:-.9rem 0 1.25rem}
 .dias b{font-weight:700}
 .dias li[aria-current="date"]{background:var(--massa);color:var(--tinta);border-radius:.3rem;border-color:transparent}
 .dias li[data-folga]{opacity:.8}
@@ -122,16 +135,17 @@ dialog .btn{margin-top:1rem;min-height:3rem;font-size:1rem}
         <p class="prato" id="t-prato">Feijoada completa</p>
         <p class="prato-desc" id="t-desc">com couve, laranja e farofa</p>
         <ul class="itens" aria-label="Tamanhos e preços">
-          <li><span>Marmita P</span><span>R$ 18,00</span></li>
-          <li><span>Marmita M</span><span>R$ 22,00</span></li>
-          <li><span>Marmita G</span><span>R$ 26,00</span></li>
-        </ul>
-        <p class="nota">Acompanha arroz, feijão e salada do dia.</p>
-        <ul class="itens extras" aria-label="Extras">
-          <li><span>Ovo frito</span><span>R$ 3,00</span></li>
-          <li><span>Suco 500 ml</span><span>R$ 8,00</span></li>
-          <li><span>Refri lata</span><span>R$ 6,00</span></li>
-        </ul>
+<li data-nome="Marmita P" data-preco="18"><span>Marmita P</span><span>R$ 18,00</span><span class="qt"><button type="button" data-d="-1" aria-label="Tirar Marmita P">−</button><output>0</output><button type="button" data-d="1" aria-label="Somar Marmita P">+</button></span></li>
+<li data-nome="Marmita M" data-preco="22"><span>Marmita M</span><span>R$ 22,00</span><span class="qt"><button type="button" data-d="-1" aria-label="Tirar Marmita M">−</button><output>0</output><button type="button" data-d="1" aria-label="Somar Marmita M">+</button></span></li>
+<li data-nome="Marmita G" data-preco="26"><span>Marmita G</span><span>R$ 26,00</span><span class="qt"><button type="button" data-d="-1" aria-label="Tirar Marmita G">−</button><output>0</output><button type="button" data-d="1" aria-label="Somar Marmita G">+</button></span></li>
+</ul>
+<p class="nota">Acompanha arroz, feijão e salada do dia.</p>
+<ul class="itens extras" aria-label="Extras">
+<li data-nome="Ovo frito" data-preco="3"><span>Ovo frito</span><span>R$ 3,00</span><span class="qt"><button type="button" data-d="-1" aria-label="Tirar Ovo frito">−</button><output>0</output><button type="button" data-d="1" aria-label="Somar Ovo frito">+</button></span></li>
+<li data-nome="Suco 500 ml" data-preco="8"><span>Suco 500 ml</span><span>R$ 8,00</span><span class="qt"><button type="button" data-d="-1" aria-label="Tirar Suco 500 ml">−</button><output>0</output><button type="button" data-d="1" aria-label="Somar Suco 500 ml">+</button></span></li>
+<li data-nome="Refri lata" data-preco="6"><span>Refri lata</span><span>R$ 6,00</span><span class="qt"><button type="button" data-d="-1" aria-label="Tirar Refri lata">−</button><output>0</output><button type="button" data-d="1" aria-label="Somar Refri lata">+</button></span></li>
+</ul>
+<p class="total" aria-live="polite"><span>Total</span><b id="total">R$ 0,00</b></p>
         <p class="t-fim">Obrigada pela preferência!</p>
       </article>
     </section>
@@ -141,14 +155,15 @@ dialog .btn{margin-top:1rem;min-height:3rem;font-size:1rem}
 <section class="faixa" id="semana" aria-labelledby="h-semana">
   <div class="wrap semana">
     <h2 id="h-semana">A semana inteira</h2>
+    <p class="dica">Toque em um dia para imprimir a comanda dele.</p>
     <ul class="dias" id="dias">
-      <li data-dia="1"><b>Segunda</b><span>Strogonoff de frango com batata palha</span></li>
-      <li data-dia="2"><b>Terça</b><span>Bife acebolado com purê de batata</span></li>
-      <li data-dia="3"><b>Quarta</b><span>Frango assado com farofa</span></li>
-      <li data-dia="4"><b>Quinta</b><span>Feijoada completa</span></li>
-      <li data-dia="5"><b>Sexta</b><span>Tilápia frita com vinagrete</span></li>
-      <li data-dia="6"><b>Sábado</b><span>Lasanha à bolonhesa</span></li>
-      <li data-dia="0" data-folga><b>Domingo</b><span>A cozinha descansa</span></li>
+      <li data-dia="1"><button type="button"><b>Segunda</b><span>Strogonoff de frango com batata palha</span></button></li>
+      <li data-dia="2"><button type="button"><b>Terça</b><span>Bife acebolado com purê de batata</span></button></li>
+      <li data-dia="3"><button type="button"><b>Quarta</b><span>Frango assado com farofa</span></button></li>
+      <li data-dia="4"><button type="button"><b>Quinta</b><span>Feijoada completa</span></button></li>
+      <li data-dia="5"><button type="button"><b>Sexta</b><span>Tilápia frita com vinagrete</span></button></li>
+      <li data-dia="6"><button type="button"><b>Sábado</b><span>Lasanha à bolonhesa</span></button></li>
+      <li data-dia="0" data-folga><div><b>Domingo</b><span>A cozinha descansa</span></div></li>
     </ul>
   </div>
 </section>
@@ -227,6 +242,7 @@ dialog .btn{margin-top:1rem;min-height:3rem;font-size:1rem}
     lista:document.getElementById("dias")
   };
   var alvo = {dia:4, label:"Hoje"};
+  var escolhido = null;
 
   function atualizar(){
     var a = agoraSP(), h = HORARIO[a.dia];
@@ -243,6 +259,7 @@ dialog .btn{margin-top:1rem;min-height:3rem;font-size:1rem}
     var emAberto = h && a.min < h[1];
     var n2 = emAberto ? {i:0,d:a.dia} : proximaAbertura(a);
     alvo = {dia:n2.d, label: n2.i===0?"Hoje":n2.i===1?"Amanhã":DIAS[n2.d].replace("-feira","")};
+    if(escolhido!==null) alvo = {dia:escolhido, label:DIAS[escolhido].replace("-feira","")};
     var c = CARDAPIO[alvo.dia];
     el.h1.textContent = alvo.label.charAt(0).toUpperCase()+alvo.label.slice(1)+" tem "+c[0].toLowerCase()+".";
     el.dia.textContent = "Cardápio de "+DIAS[alvo.dia];
@@ -255,7 +272,9 @@ dialog .btn{margin-top:1rem;min-height:3rem;font-size:1rem}
 
   function pedir(){
     var c = CARDAPIO[alvo.dia];
-    var msg = "Oi, Rosa! Vi que "+alvo.label.toLowerCase()+" tem "+c[0].toLowerCase()+". Quero fazer um pedido.";
+    var itens = [], soma = 0;
+    document.querySelectorAll(".itens li").forEach(function(li){var q=+li.querySelector("output").textContent; if(q){itens.push(q+"x "+li.dataset.nome); soma+=q*li.dataset.preco}});
+    var msg = "Oi, Rosa! Vi que "+alvo.label.toLowerCase()+" tem "+c[0].toLowerCase()+". "+(itens.length ? "Meu pedido: "+itens.join(", ")+". Total: R$ "+soma+",00." : "Quero fazer um pedido.");
     if(WHATSAPP){
       window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),"_blank","noopener");
     }else{
@@ -265,6 +284,21 @@ dialog .btn{margin-top:1rem;min-height:3rem;font-size:1rem}
   }
   document.getElementById("pedir").addEventListener("click",pedir);
 
+  document.querySelector(".ticket").addEventListener("click",function(e){
+    var b=e.target.closest("button[data-d]"); if(!b) return;
+    var o=b.parentNode.querySelector("output"); o.textContent=Math.max(0,Math.min(20,+o.textContent+ +b.dataset.d));
+    var soma=0; document.querySelectorAll(".itens li").forEach(function(li){soma+=li.querySelector("output").textContent*li.dataset.preco});
+    document.getElementById("total").textContent="R$ "+soma+",00";
+  });
+  el.lista.addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b) return;
+    escolhido=+b.parentNode.dataset.dia;
+    el.lista.querySelectorAll("button").forEach(function(o){o.setAttribute("aria-pressed",o===b)});
+    atualizar();
+    var t=document.querySelector(".ticket"), calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;
+    t.style.animation="none"; void t.offsetWidth; t.style.animation=calmo?"none":"imprime .7s steps(14) both";
+    t.scrollIntoView({behavior:calmo?"auto":"smooth",block:"center"});
+  });
   atualizar();
   setInterval(atualizar,60000);
 })();
