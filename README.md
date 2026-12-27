@@ -7,7 +7,7 @@ Ver funcionando: https://kayandenizo.github.io/sites-exemplo/
 | Exemplo | O que a página faz |
 | --- | --- |
 | [Pilates](https://kayandenizo.github.io/sites-exemplo/pilates.html) | Grade da semana com vagas e pedido pronto para o WhatsApp |
-| [Consultório dentário](https://kayandenizo.github.io/sites-exemplo/odonto.html) | Cada atendimento explicado, com tempo e valor |
+| [Consultório dentário](https://kayandenizo.github.io/sites-exemplo/odonto.html) | Cada atendimento explicado, com o tempo de cadeira |
 | [Salão de beleza](https://kayandenizo.github.io/sites-exemplo/salao.html) | Soma serviços, preço e duração na hora |
 | [Marmitaria](https://kayandenizo.github.io/sites-exemplo/marmitaria.html) | Cardápio do dia e aviso de aberto ou fechado |
 

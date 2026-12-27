@@ -40,29 +40,29 @@ dialog p{margin-top:0}.msg{background:var(--agua);padding:1rem;border-radius:.5r
 <body>
 <div class="topo"><header class="w"><span class="marca">Clínica Marés</span><a class="btn" href="#cuidar">Marcar consulta</a></header>
 <div class="w"><h1>Dentista que explica antes de fazer.</h1>
-<p class="lead">Consultório no Butantã. Você sabe o que vai acontecer, quanto tempo leva e quanto custa antes de sentar na cadeira.</p>
+<p class="lead">Consultório no Butantã. Você sabe o que vai acontecer e quanto tempo leva antes de sentar na cadeira.</p>
 <a class="btn" href="#cuidar">Escolher o atendimento</a></div></div>
 <main>
 <section class="w escolha" id="cuidar">
 <div><h2>O que você quer cuidar?</h2><p>Toque em um dente para ver como é o atendimento.</p><div class="arco" id="arco" role="group" aria-label="Atendimentos"></div></div>
-<div class="ficha" aria-live="polite"><h3 id="nome"></h3><p id="texto"></p><dl><dt>Tempo na cadeira</dt><dd id="tempo"></dd><dt>Valor</dt><dd id="valor"></dd></dl><button class="btn" id="agendar">Agendar pelo WhatsApp</button></div>
+<div class="ficha" aria-live="polite"><h3 id="nome"></h3><p id="texto"></p><dl><dt>Tempo na cadeira</dt><dd id="tempo"></dd></dl><button class="btn" id="agendar">Agendar pelo WhatsApp</button></div>
 </section>
 <section class="equipe"><div class="w"><h2>Na sua primeira visita</h2>
 <ol><li>A gente conversa sobre o que te trouxe e o seu histórico.</li><li>A dentista examina e mostra o que encontrou.</li><li>Você leva o plano por escrito, com os valores, e decide com calma.</li></ol></div></section>
 </main>
-<footer class="w"><p>Rua do Exemplo, 300, Butantã. Segunda a sexta, das 9h às 18h.</p>
-<p>Página de exemplo: a Clínica Marés não existe, e os textos e valores são inventados. Feita por <a href="index.html">Kayan Denizo</a>.</p></footer>
+<footer class="w"><p>Rua do Exemplo, 300, Butantã. Segunda a sexta, das 9h às 18h.<br>Responsável técnica: Dra. Nome Exemplo, CRO-SP 00000.</p>
+<p>Página de exemplo: a Clínica Marés não existe, e os textos e dados são inventados. Feita por <a href="index.html">Kayan Denizo</a>.</p></footer>
 <dialog id="d"><p><b>Exemplo funcionando.</b> Numa página de verdade, o WhatsApp abriria com esta mensagem:</p><p class="msg" id="m"></p><form method="dialog"><button class="btn">Entendi</button></form></dialog>
 <script>
-var S=[["Limpeza","Limpeza","Remoção de placa e tártaro e orientação de escovação.","cerca de 40 minutos","a partir de R$ 150",14,70],
-["Clarear","Clareamento","Avaliação antes, porque nem todo dente pode ser clareado.","avaliação de 30 minutos","informado depois da avaliação",18,32],
-["Aparelho","Aparelho","Conversa sobre os tipos de aparelho e o que cada um muda no dia a dia.","avaliação de 45 minutos","avaliação a partir de R$ 100",50,14],
-["Estou com dor","Atendimento de urgência","Reservamos horários no dia para quem está com dor. Se houver inchaço no rosto ou febre, procure um pronto atendimento.","depende do caso","consulta a partir de R$ 180",82,32],
-["Criança","Primeira consulta infantil","Visita tranquila para a criança conhecer o consultório.","cerca de 30 minutos","a partir de R$ 130",86,70]];
+var S=[["Limpeza","Limpeza","Remoção de placa e tártaro e orientação de escovação.","cerca de 40 minutos",14,70],
+["Clarear","Clareamento","Avaliação antes, porque nem todo dente pode ser clareado.","avaliação de 30 minutos",18,32],
+["Aparelho","Aparelho","Conversa sobre os tipos de aparelho e o que cada um muda no dia a dia.","avaliação de 45 minutos",50,14],
+["Estou com dor","Atendimento de urgência","Reservamos horários no dia para quem está com dor. Se houver inchaço no rosto ou febre, procure um pronto atendimento.","depende do caso",82,32],
+["Criança","Primeira consulta infantil","Visita tranquila para a criança conhecer o consultório.","cerca de 30 minutos",86,70]];
 var arco=document.getElementById("arco"),atual;
 function ver(i){atual=S[i];[].forEach.call(arco.children,function(b,j){b.setAttribute("aria-pressed",i===j)});
-["nome","texto","tempo","valor"].forEach(function(id,k){document.getElementById(id).textContent=atual[k+1]})}
-S.forEach(function(s,i){var b=document.createElement("button");b.textContent=s[0];b.style.left=s[5]+"%";b.style.top=s[6]+"%";b.onclick=function(){ver(i)};arco.appendChild(b)});
+["nome","texto","tempo"].forEach(function(id,k){document.getElementById(id).textContent=atual[k+1]})}
+S.forEach(function(s,i){var b=document.createElement("button");b.textContent=s[0];b.style.left=s[4]+"%";b.style.top=s[5]+"%";b.onclick=function(){ver(i)};arco.appendChild(b)});
 document.getElementById("agendar").onclick=function(){document.getElementById("m").textContent="Oi! Quero agendar: "+atual[1].toLowerCase()+". Quais horários vocês têm?";document.getElementById("d").showModal()};
 ver(0);
 </script>
