@@ -8,6 +8,7 @@ In English: https://kayandenizo.github.io/sites-exemplo/en.html
 
 | Exemplo | O que a página faz |
 | --- | --- |
+| [Oficina](https://kayandenizo.github.io/sites-exemplo/oficina.html) | Carro em 3D (WebGL) que mostra a peça da luz acesa no painel, e ordem de serviço pronta para enviar |
 | [Pilates](https://kayandenizo.github.io/sites-exemplo/pilates.html) | Mola que a pessoa puxa (física em canvas), grade da semana com filtro e plano calculado |
 | [Consultório dentário](https://kayandenizo.github.io/sites-exemplo/odonto.html) | Pedido de horário em três passos e cada atendimento explicado |
 | [Salão de beleza](https://kayandenizo.github.io/sites-exemplo/salao.html) | Cartela de cores de cabelo e soma de serviços, preço e duração |
