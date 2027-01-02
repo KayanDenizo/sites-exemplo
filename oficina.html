@@ -216,7 +216,7 @@ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,n
 var U={};["V","M","O","C","H","m","x","q"].forEach(function(u){U[u]=gl.getUniformLocation(pr,u)});
 gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
 // câmera por peça: alvo, giro, altura, distância
-var CAM={nada:[[0,.66,0],.72,.2,5.9],oleo:[[.75,.55,0],.85,.06,5],temp:[[1.7,.5,0],.42,.24,3.8],freio:[[0,.45,0],1.05,.3,6.4],bateria:[[1.2,.68,.35],.82,.5,3.5],abs:[[.1,.5,0],-.95,.42,6.4],airbag:[[.2,.72,-.15],-.95,.26,5],motor:[[1.35,.6,0],.6,.48,3.6],pneu:[[.55,.5,.4],1.1,.14,5.2]};
+var CAM={nada:[[0,.66,0],.72,.2,5.9],oleo:[[.75,.55,0],.85,.06,5],temp:[[1.7,.5,0],.42,.24,3.8],freio:[[0,.45,0],1.05,.3,6.4],bateria:[[.8,.65,.2],.82,.44,4.8],abs:[[.1,.5,0],-.95,.42,6.4],airbag:[[.2,.72,-.15],-.95,.26,5],motor:[[.85,.62,0],.6,.42,4.9],pneu:[[.55,.5,.4],1.1,.14,5.2]};
 var PONTO={oleo:[1.38,.3,0],temp:[1.84,.68,0],freio:[1.25,.46,.75],bateria:[1.2,.86,.5],abs:[1.05,.75,-.56],airbag:[.38,1.15,-.36],motor:[1.38,.84,0],pneu:[1.25,.62,.75]};
 var NOMES=["oleo","temp","freio","bateria","abs","airbag","motor","pneu"],sel=null,cor=[1,.7,0],X=0,hl={},cam={t:[0,.62,0],y:.72,p:.2,d:7.1},giro=0,vg=0,ent=calmo?1:0,ar=0,visivel=true,ult=0,ped=0,W=0,Hh=0;
 NOMES.forEach(function(n){hl[n]=0});
